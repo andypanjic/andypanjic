@@ -9,6 +9,8 @@ trimesh>=4.0           # meshes (.glb/.obj/.ply/.stl)
 matplotlib>=3.8        # mesh / point cloud / GeoJSON plots
 laspy[lazrs]>=2.5      # .las/.laz point clouds
 numpy>=1.26
+scipy>=1.11            # ICP illustration in rendered_cv
+pyshp>=2.3            # Natural Earth shapefile -> GeoJSON
 # Optional (heavy): nicer mesh renders if an OpenGL context is available
 # open3d>=0.18
 # Diagram rendering (.bpmn/.mmd/.drawio/.excalidraw) uses the pre-installed

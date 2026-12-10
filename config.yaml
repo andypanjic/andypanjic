@@ -62,5 +62,146 @@ domains:
     cap: 50
     subtypes: [pedestrian-flow, crowd-simulation, queue-layout, wayfinding-diagram, circulation-diagram, accessibility-clearance]
 
-# One block per source module in reflib/sources/. Filled in after recon.
-sources: {}
+# One block per source module in reflib/sources/ (key = module SOURCE). `cap` = max items this source may add.
+# Every source works anonymously unless `key:` names an env var from .env.
+sources:
+  # --- construction -----------------------------------------------------------
+  mutcd:
+    cap: 14
+    figures: [1, 2, 3, 5, 6, 10, 11, 13, 17, 20, 23, 28, 33, 36]   # 2009 Chapter 6H typical applications
+    notes:
+      1: "TA-1 work beyond the shoulder: the minimal layout; shows taper/buffer vocabulary."
+      6: "TA-6 shoulder work with minor encroachment: buffer + taper geometry."
+      10: "TA-10 lane closure on a two-lane road using flaggers: classic flagger station spacing."
+      11: "TA-11 lane closure with traffic signal."
+      13: "TA-13 temporary road closure: detour signing."
+      20: "TA-20 detour for closed road."
+      23: "TA-23 lane shift on a freeway."
+      28: "TA-28 sidewalk detour or diversion: pedestrian accommodation in a work zone."
+      33: "TA-33 stationary lane closure on a divided highway: the reference freeway TTC zone."
+      36: "TA-36 lane shift on a freeway using barrier."
+  loc_hh:
+    cap: 36
+    queries:
+      - {program: HAER, q: "erection sequence", domain: construction, subtype: phasing, pattern: section, scale: building, sheets: [1, 2], take: 4, min_sheets: 2,
+         applies_to: [phasing, site planning], note: "HAER erection-sequence sheet; phasing drawn as numbered construction stages."}
+      - {program: HAER, q: "construction sequence bridge", domain: construction, subtype: phasing, pattern: elevation, scale: site, sheets: [1], take: 3,
+         applies_to: [phasing], note: "Bridge construction documented stage by stage."}
+      - {program: HABS, q: "floor plan", facets: ["subject:houses"], domain: aec, subtype: plan, pattern: plan, scale: building, sheets: [2, 3], take: 6, min_sheets: 4,
+         applies_to: [architecture], note: "HABS measured floor plan: documentary linework, room names, dimension strings."}
+      - {program: HABS, q: "section", facets: ["subject:churches"], domain: aec, subtype: section, pattern: section, scale: building, sheets: [4], take: 4, min_sheets: 5,
+         applies_to: [architecture], note: "HABS building section through a tall volume."}
+      - {program: HABS, q: "details", facets: ["subject:theaters"], domain: aec, subtype: detail, pattern: detail, scale: detail, sheets: [6], take: 3, min_sheets: 7,
+         applies_to: [architecture], note: "HABS detail sheet: profiles and large-scale sections."}
+      - {program: HABS, q: "site plan", domain: aec, subtype: plan, pattern: plan, scale: site, sheets: [1], take: 4, min_sheets: 2,
+         applies_to: [site planning, architecture], note: "HABS cover sheet with site plan and location map."}
+      - {program: HALS, domain: landscape, subtype: site-plan, pattern: plan, scale: site, sheets: [1, 2], take: 8, min_sheets: 3,
+         applies_to: [site planning], note: "HALS landscape site plan: canopy, paths, grading and structures on one sheet."}
+      - {program: HALS, q: "planting plan", domain: landscape, subtype: planting-plan, pattern: plan, scale: site, sheets: all, take: 3, min_sheets: 2,
+         applies_to: [site planning], note: "HALS planting plan with plant schedule."}
+      - {program: HALS, q: "park", domain: landscape, subtype: park-plaza-layout, pattern: plan, scale: district, sheets: [1], take: 4, min_sheets: 1,
+         applies_to: [site planning, circulation], note: "Public park layout documented by HALS."}
+  commons:
+    cap: 70
+    categories:
+      - {category: Gantt_charts, domain: construction, subtype: schedule, pattern: timeline, scale: n/a, applies_to: [scheduling], take: 5, prefer: [svg, png],
+         note: "Gantt chart; schedule bars with dependencies."}
+      - {category: Floor_plans, domain: aec, subtype: plan, pattern: plan, scale: building, applies_to: [architecture], take: 6, prefer: [svg, pdf, png, jpg],
+         note: "Floor plan from Commons; filtered to open licenses."}
+      - {category: Architectural_sections, domain: aec, subtype: section, pattern: section, scale: building, applies_to: [architecture], take: 4,
+         note: "Building section."}
+      - {category: Garden_plans, domain: landscape, subtype: site-plan, pattern: plan, scale: site, applies_to: [site planning], take: 6,
+         note: "Historic or modern garden plan."}
+      - {category: Site_plans, domain: landscape, subtype: site-plan, pattern: plan, scale: site, applies_to: [site planning], take: 4,
+         note: "Site plan."}
+      - {category: Campus_maps, domain: maps, subtype: campus-map, pattern: map, scale: district, applies_to: [portfolio, wayfinding], take: 5,
+         note: "Campus map; building keys and paths."}
+      - {category: Organizational_charts, domain: diagrams, subtype: org-chart, pattern: hierarchy, scale: n/a, applies_to: [governance], take: 5, prefer: [svg, png],
+         note: "Organization chart."}
+      - {category: Swimlane_diagrams, domain: workflow, subtype: swimlane, pattern: swimlane, scale: n/a, applies_to: [governance], take: 4, prefer: [svg, png],
+         note: "Swimlane process diagram."}
+      - {category: Value_stream_mapping, domain: workflow, subtype: value-stream-map, pattern: flow, scale: n/a, applies_to: [governance], take: 3, prefer: [svg, png],
+         note: "Value stream map."}
+      - {category: BPMN_diagrams, domain: workflow, subtype: bpmn, pattern: swimlane, scale: n/a, applies_to: [governance], take: 3, prefer: [svg, png],
+         note: "BPMN diagram."}
+      - {category: Wayfinding, domain: design, subtype: signage-wayfinding, pattern: photo, scale: building, applies_to: [wayfinding], take: 5, prefer: [jpg, png, svg],
+         note: "Wayfinding signage in situ."}
+      - {category: Drive-through, domain: qsr, subtype: drive-thru-layout, pattern: photo, scale: site, applies_to: [drive-thru, queuing], take: 5, prefer: [jpg, png],
+         note: "Drive-through lane configuration as built."}
+      - {category: Restaurant_kitchens, domain: qsr, subtype: kitchen-boh-flow, pattern: photo, scale: room, applies_to: [kitchen/BOH], take: 4, prefer: [jpg, png],
+         note: "Commercial kitchen line."}
+      - {category: Crowd_simulation, domain: people, subtype: crowd-simulation, pattern: overlay, scale: building, applies_to: [circulation], take: 4, prefer: [png, svg, gif, jpg],
+         note: "Crowd simulation output."}
+      - {category: Pedestrian_flow, domain: people, subtype: pedestrian-flow, pattern: flow, scale: site, applies_to: [circulation], take: 4, prefer: [svg, png, jpg],
+         note: "Pedestrian flow diagram."}
+  # --- aec ----------------------------------------------------------------------
+  buildingsmart_ifc:
+    cap: 10
+    schemas: ["IFC 4.0.2.1 (IFC 4 ADD2 TC1)", "IFC 4.3.2.0 (IFC 4.3 ADD2)"]
+  # --- cv -----------------------------------------------------------------------
+  hf_datasets:
+    cap: 15
+    rows_per_dataset: 3
+    key: HF_TOKEN          # optional
+  open_images:
+    cap: 8
+    take: 8
+  coco:
+    cap: 6
+    enabled_large: false    # the annotations zip is 253 MB; flip to true to stream it once
+  annotation_tools:
+    cap: 8
+    per_tool: 4
+  rendered_cv:
+    cap: 3
+  # --- 3d -----------------------------------------------------------------------
+  polyhaven:
+    cap: 16
+    per_category: 2
+    resolution: 1k
+  gltf_samples:
+    cap: 10
+  nasa3d:
+    cap: 6
+    take: 6
+  usgs_lidar:
+    cap: 10
+    projects: [USGS_LPC_CO_SoPlatteRiver_Lot5_2013_LAS_2015, USGS_LPC_TX_Central_B1_2017_LAS_2019, USGS_LPC_CA_LosAngeles_2016_LAS_2018]
+    nodes: ["1-0-0-0", "1-1-1-0"]
+    tnm_bboxes: ["-105.01,39.74,-104.99,39.76"]
+  # --- maps -----------------------------------------------------------------------
+  natural_earth:
+    cap: 7
+  usgs_topo:
+    cap: 8
+    per_query: 2
+  faa_apd:
+    cap: 10
+    airports: [ATL, ORD, DEN, SFO, SEA, BOS, AUS, SAN, APA, TEB]
+  deckgl:
+    cap: 10
+  # --- diagrams / workflow ------------------------------------------------------------
+  drawio:
+    cap: 24
+  excalidraw:
+    cap: 16
+    per_pick: 1
+  mermaid:
+    cap: 22
+  opl:
+    cap: 10
+  c4model:
+    cap: 6
+  k8s_docs:
+    cap: 7
+  team_topologies:
+    cap: 2
+  bpmn_miwg:
+    cap: 11
+  camunda:
+    cap: 8
+    take: 8
+  bpmnjs_examples:
+    cap: 3
+  f18_methods:
+    cap: 4

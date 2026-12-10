@@ -45,7 +45,7 @@ def ingest(ctx: Context, c: Candidate) -> Item | None:
         rep["skipped_license"] += 1
         log.info("skip (license %s): %s", c.license, c.title)
         return None
-    if ctx.seen(c.source_url, c.file_url):
+    if ctx.seen(c.file_url) if c.file_url else ctx.seen(c.source_url):
         rep["dup"] += 1
         return None
     if ctx.remaining(c.domain) <= 0:
