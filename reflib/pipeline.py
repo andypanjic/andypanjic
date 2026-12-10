@@ -97,8 +97,8 @@ def ingest(ctx: Context, c: Candidate) -> Item | None:
         rep["link_only"] += 1
 
     # thumbnail: source preview first, else render the file
-    preview = None
-    if c.preview_url:
+    preview = c.extra.get("preview_bytes")
+    if c.preview_url and not preview and not c.preview_url.startswith("data:"):
         try:
             preview = ctx.http.get_bytes(c.preview_url)
         except Exception as e:  # noqa: BLE001
@@ -109,6 +109,8 @@ def ingest(ctx: Context, c: Candidate) -> Item | None:
     if not ok:
         rep["no_thumb"].append(c.title)
 
+    if c.preview_url and c.preview_url.startswith("data:"):
+        c.preview_url = ""
     it = Item.from_candidate(c, item_id, rel_path, size, sha, thumb_rel)
     it.link_only = link_only
     ctx.manifest.add(it)

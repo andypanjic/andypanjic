@@ -5,6 +5,7 @@
   "description": "Headless renderers for .bpmn / .mmd / .drawio / .excalidraw thumbnails (uses the system Chromium via Playwright).",
   "dependencies": {
     "bpmn-js": "^17.11.1",
+    "maplibre-gl": "^4.7.0",
     "mermaid": "^11.4.0",
     "playwright-core": "^1.45.0"
   }

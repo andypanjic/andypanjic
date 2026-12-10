@@ -205,3 +205,23 @@ sources:
     cap: 3
   f18_methods:
     cap: 4
+  # --- qsr / design / people ------------------------------------------------------
+  uspto:
+    cap: 6
+  overpass_qsr:
+    cap: 6
+    bboxes: [["41.88,-87.70,41.92,-87.62", "Chicago west side"], ["33.74,-84.44,33.80,-84.36", "Atlanta"], ["30.25,-97.78,30.30,-97.70", "Austin"]]
+  access_board:
+    cap: 11
+  openverse:
+    cap: 13
+  pdf_figures:
+    cap: 16
+  vadere:
+    cap: 5
+  jupedsim:
+    cap: 7
+  juelich_ped:
+    cap: 8
+  map_styles:
+    cap: 6
