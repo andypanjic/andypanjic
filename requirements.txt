@@ -1,0 +1,16 @@
+# Core
+requests>=2.31
+PyYAML>=6.0
+Pillow>=10.0
+# Previews
+PyMuPDF>=1.24          # PDF rasterizing
+cairosvg>=2.7          # SVG -> PNG
+trimesh>=4.0           # meshes (.glb/.obj/.ply/.stl)
+matplotlib>=3.8        # mesh / point cloud / GeoJSON plots
+laspy[lazrs]>=2.5      # .las/.laz point clouds
+numpy>=1.26
+# Optional (heavy): nicer mesh renders if an OpenGL context is available
+# open3d>=0.18
+# Diagram rendering (.bpmn/.mmd/.drawio/.excalidraw) uses the pre-installed
+# Chromium via Playwright + small npm packages; see reflib/render/README.md
+playwright>=1.45

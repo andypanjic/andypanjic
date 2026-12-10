@@ -1,0 +1,66 @@
+# reflib configuration. Rerun with:  python -m reflib collect
+global:
+  out_dir: design-library
+  cache_dir: .cache
+  user_agent: "design-library-collector/0.1 (open-license visual reference library; +https://github.com/andypanjic/andypanjic)"
+  min_seconds_between_requests_per_host: 1.0
+  max_file_mb: 200            # larger files: metadata + preview + link only
+  thumb_px: 400
+  default_cap_per_source: 25
+  default_cap_per_domain: 50
+
+# Controlled vocabularies (validated in reflib/items.py)
+patterns: [hierarchy, hub-and-spoke, swimlane, matrix, flow, pyramid, plan, section, elevation, axonometric,
+           heatmap, overlay, network, radial, timeline, map, point-cloud, mesh, photo, table, icon-set, schematic, detail]
+scales: [detail, room, building, site, district, region, object, n/a]
+applies_to: [site planning, drive-thru, kitchen/BOH, dining room, reality capture, deviation detection, wayfinding,
+             governance, phasing, safety, scheduling, queuing, circulation, basemap, portfolio, annotation, architecture]
+
+domains:
+  construction:
+    label: Construction
+    cap: 50
+    subtypes: [site-logistics, phasing, work-zone-layout, schedule, safety]
+  aec:
+    label: AEC / BIM
+    cap: 50
+    subtypes: [plan, section, detail, ifc-model, coordination-view, elevation]
+  qsr:
+    label: QSR
+    cap: 50
+    subtypes: [drive-thru-layout, kitchen-boh-flow, dining-room-layout, queuing, site-footprint]
+  design:
+    label: Design
+    cap: 50
+    subtypes: [interior, signage-wayfinding, material-board, accessibility-figure]
+  cv:
+    label: Computer vision
+    cap: 50
+    subtypes: [detection-overlay, segmentation-overlay, point-cloud-registration, deviation-heatmap, annotation-style, dataset-sample]
+  3d:
+    label: 3D modeling / reality capture
+    cap: 50
+    subtypes: [mesh, point-cloud, photogrammetry, gaussian-splat, lidar-tile]
+  maps:
+    label: Maps
+    cap: 50
+    subtypes: [site-map, basemap-style, thematic-map, campus-map, portfolio-map, airport-diagram]
+  landscape:
+    label: Landscape architecture
+    cap: 50
+    subtypes: [site-plan, planting-plan, grading-plan, park-plaza-layout, historic-landscape-drawing]
+  diagrams:
+    label: Diagrams
+    cap: 50
+    subtypes: [governance-tiers, hub-and-spoke, org-chart, raci-matrix, system-architecture, network, conceptual]
+  workflow:
+    label: Workflow patterns
+    cap: 50
+    subtypes: [bpmn, swimlane, service-blueprint, value-stream-map, flowchart, sequence, journey-map]
+  people:
+    label: People movement
+    cap: 50
+    subtypes: [pedestrian-flow, crowd-simulation, queue-layout, wayfinding-diagram, circulation-diagram, accessibility-clearance]
+
+# One block per source module in reflib/sources/. Filled in after recon.
+sources: {}
